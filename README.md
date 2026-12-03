@@ -2,17 +2,19 @@
 
 Este repositório reúne exercícios, práticas e exemplos de **testes de software em Java**, utilizando JUnit, Maven e Spring Boot.
 
-Os projetos exploram diferentes abordagens de desenvolvimento e validação de software, incluindo testes unitários, testes de integração, BDD, ATDD, TDD e análise de cobertura com JaCoCo.
+Os projetos exploram testes unitários, testes de integração, BDD, ATDD, TDD, regras de negócio, testes de fronteira e análise de cobertura com JaCoCo.
 
 ## Projetos em Destaque
 
 | Projeto | Tipo | Conteúdo |
 | --- | --- | --- |
-| [Teste Unitário - Ordem dos Eventos](01_Teste_Unitario_Ordem_Eventos/) | Teste unitário | Verificação isolada da ordem numérica e temporal de eventos. |
-| [Teste de Integração - Geração de Base](02_Teste_Integracao_Geracao_Base/) | Teste de integração | Validação conjunta entre geração de eventos, exportação CSV e criação de manifesto. |
-| [Contratação de Funcionários - Prática](contratacao-funcionario-alunos/) | BDD, ATDD e TDD | Prática de definição de regras, casos de teste e implementação de uma regra de contratação. |
-| [Contratação de Funcionários - Gabarito](contratacao-funcionario-gabarito/) | Teste unitário | Exemplo resolvido da prática de contratação de funcionários. |
-| [Prova Prática ATDD](P1-atdd-preprojeto/) | ATDD e TDD | Projeto de modelagem, testes JUnit, ciclos RED/GREEN e cobertura com JaCoCo. |
+| [Teste Unitário - Ordem dos Eventos](01_Teste_Unitario_Ordem_Eventos/) | Teste unitário | Validação isolada da ordem numérica e temporal de eventos. |
+| [Teste de Integração - Geração de Base](02_Teste_Integracao_Geracao_Base/) | Teste de integração | Validação conjunta entre geração de eventos, exportação CSV e manifesto. |
+| [Contratação de Funcionários - Prática](contratacao-funcionario-alunos/) | BDD, ATDD e TDD | Prática de regras de contratação, critérios de aceitação e testes unitários. |
+| [Contratação de Funcionários - Gabarito](contratacao-funcionario-gabarito/) | Teste unitário | Exemplo resolvido da prática de contratação por faixa etária. |
+| [Prova Prática ATDD](P1-atdd-preprojeto/) | ATDD e TDD | Modelagem, testes JUnit, ciclos RED/GREEN e cobertura com JaCoCo. |
+| [Coparticipação de Plano de Saúde](saude-coparticipacao/) | Teste unitário | Cálculo de coparticipação conforme o plano e a franquia anual. |
+| [Validação de Senha Forte](validacao-senha-forte/) | Teste unitário | Classificação de senhas conforme comprimento e tipos de caracteres. |
 
 ## Conteúdos Abordados
 
@@ -27,35 +29,14 @@ Os projetos exploram diferentes abordagens de desenvolvimento e validação de s
 - Ciclos RED, GREEN e REFACTOR
 - Padrão AAA: Arrange, Act e Assert
 - Testes de fronteira
+- Regras de negócio
 - Geração de dados sintéticos
 - Exportação e validação de arquivos CSV
 - Relatórios de cobertura com JaCoCo
 
-## Diferença entre os Projetos
+## Organização do Repositório
 
-### Teste Unitário
-
-O projeto de ordem dos eventos testa uma regra isolada, sem banco de dados, API ou arquivos externos. A implementação RED possui uma falha proposital e a implementação GREEN contém a correção.
-
-### Teste de Integração
-
-O projeto de geração de base verifica a comunicação entre componentes diferentes: geração de eventos, exportação para CSV e criação de um manifesto. O teste confirma se a quantidade registrada no manifesto corresponde à quantidade exportada.
-
-### BDD, ATDD e TDD
-
-Os projetos de contratação de funcionários trabalham o fluxo completo:
-
-```text
-Regra de negócio → User Story → BDD → ATDD → TDD → Implementação
-```
-
-As práticas utilizam regras de contratação por faixa etária, critérios de aceitação, cenários BDD, casos de teste e implementação incremental.
-
-### Prova Prática ATDD
-
-O projeto da prova apresenta uma estrutura com as camadas `domain` e `service`, testes JUnit, evidências dos ciclos RED e GREEN e relatório de cobertura gerado pelo JaCoCo.
-
-## Estrutura do Repositório
+Cada pasta representa um projeto Maven independente, com seu próprio `pom.xml`, código-fonte em `src/main` e testes em `src/test`.
 
 ```text
 .
@@ -63,10 +44,36 @@ O projeto da prova apresenta uma estrutura com as camadas `domain` e `service`, 
 ├── 02_Teste_Integracao_Geracao_Base/
 ├── contratacao-funcionario-alunos/
 ├── contratacao-funcionario-gabarito/
-└── P1-atdd-preprojeto/
+├── P1-atdd-preprojeto/
+├── saude-coparticipacao/
+└── validacao-senha-forte/
 ```
 
-Cada pasta é um projeto Maven independente, com seu próprio `pom.xml`, código-fonte em `src/main` e testes em `src/test`.
+## Temas das Práticas
+
+### Ordem dos Eventos
+
+Testa uma regra isolada: a sequência numérica e a ordem temporal dos eventos precisam ser compatíveis. As versões RED e GREEN demonstram o defeito e a correção da implementação.
+
+### Geração de Base Sintética
+
+Integra um gerador de eventos, um exportador CSV e um gerador de manifesto. O teste verifica se a quantidade registrada no manifesto corresponde à quantidade de registros exportados.
+
+### Contratação de Funcionários
+
+Trabalha regras de contratação por faixa etária, User Story, critérios de aceitação, cenários BDD e casos de teste ATDD. O gabarito apresenta uma solução possível para a prática.
+
+### Coparticipação de Plano de Saúde
+
+Valida o percentual de coparticipação para planos Básico, Executivo e Premium, considerando se a franquia anual foi ultrapassada. Os testes destacam a fronteira entre R$ 1.000,00 e R$ 1.000,01.
+
+### Validação de Senha Forte
+
+Classifica senhas como fracas, médias ou fortes conforme o comprimento e a presença de letras maiúsculas, letras minúsculas, números e caracteres especiais. Os testes cobrem as fronteiras de tamanho e quantidade de critérios.
+
+### Prova Prática ATDD
+
+Aplica o fluxo User Story, critérios de aceitação, BDD, testes JUnit, RED, GREEN e cobertura com JaCoCo, utilizando as camadas `domain` e `service`.
 
 ## Tecnologias Utilizadas
 
@@ -93,7 +100,7 @@ Nos projetos que possuem Maven Wrapper:
 ./mvnw clean test
 ```
 
-No Windows, utilize:
+No Windows:
 
 ```bat
 mvnw.cmd clean test
@@ -101,7 +108,7 @@ mvnw.cmd clean test
 
 ## Execução das Versões RED e GREEN
 
-Nos projetos de demonstração, as versões RED e GREEN estão separadas para facilitar a apresentação:
+Nos projetos de demonstração, as versões RED e GREEN estão separadas:
 
 - **RED:** contém uma falha proposital e deve apresentar testes falhando.
 - **GREEN:** contém a implementação corrigida e deve apresentar os testes aprovados.
@@ -110,13 +117,13 @@ Execute as classes RED e GREEN separadamente. A falha da versão RED é esperada
 
 ## Cobertura de Código
 
-O projeto `P1-atdd-preprojeto` utiliza JaCoCo para gerar um relatório de cobertura:
+Os projetos com JaCoCo podem gerar relatórios de cobertura com:
 
 ```bash
-mvnw.cmd clean test jacoco:report
+mvn clean test jacoco:report
 ```
 
-Depois da execução, o relatório HTML fica disponível em:
+O relatório HTML será criado em:
 
 ```text
 target/site/jacoco/index.html
